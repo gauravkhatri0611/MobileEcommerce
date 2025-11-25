@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Project2Gaurav</string>
+    <string name="introTitle"><font color="#5b4cbd">AJIO </font> Your Shopping Destination For Everything</string>
+    <string name="introSubTitle">Get personalized recommendations and fast shipping</string>
+    <string name="startedBtn">Let\'s Get Started</string>
+    <string name="login">login</string>
+    <string name="email">Email</string>
+    <string name="password">password</string>
+    <string name="signup_title">Sign Up</string>
+    <string name="full_name">Full Name</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="signup_button">Sign Up</string>
+    <string name="login_redirect">Already a user? Login</string>
+</resources>
