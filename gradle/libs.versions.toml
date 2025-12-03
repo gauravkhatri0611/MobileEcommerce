@@ -29,6 +29,7 @@ firebase-database = { group = "com.google.firebase", name = "firebase-database",
 recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
 viewpager2 = { group = "androidx.viewpager2", name = "viewpager2", version.ref = "viewpager2" }
 shimmer = { group = "com.facebook.shimmer", name = "shimmer", version = "0.5.0" }
+stripe = { group = "com.stripe", name = "stripe-android", version = "20.50.0" }
 
 
 

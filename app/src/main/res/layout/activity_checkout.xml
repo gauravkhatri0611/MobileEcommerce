@@ -1,174 +1,341 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.drawerlayout.widget.DrawerLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/checkoutDrawerLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8F6FF">
+    android:fitsSystemWindows="true">
 
-    <LinearLayout
+    <!-- MAIN CONTENT -->
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:layout_height="match_parent"
+        android:background="#FFF6FF">
 
-        <!-- PAGE TITLE -->
-        <TextView
-            android:layout_width="match_parent"
+        <!-- HEADER (same style as Cart/Product) -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/headerLayout"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Checkout"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:textColor="#222"
-            android:gravity="center"
-            android:paddingBottom="12dp" />
+            android:background="#FF3264"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:paddingHorizontal="12dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- MAIN CARD -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@android:color/white"
-            android:elevation="4dp"
-            android:padding="20dp"
-            android:backgroundTint="#FFFFFF"
-            android:clipToPadding="false"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="16dp"
-            android:layout_marginHorizontal="4dp">
+            <!-- Menu icon (opens drawer) -->
+            <ImageButton
+                android:id="@+id/menuIcon"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@android:color/transparent"
+                android:padding="4dp"
+                android:src="@drawable/ic_menu"
+                app:tint="@android:color/white"
+                android:contentDescription="Menu"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
 
-            <!-- USER INFO TITLE -->
+            <!-- Title -->
             <TextView
+                android:id="@+id/headerTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Shipping Information"
+                android:text="Checkout"
+                android:textColor="@android:color/white"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                android:textColor="#333"
-                android:paddingBottom="10dp" />
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
 
-            <!-- FIRST NAME -->
-            <EditText
-                android:id="@+id/firstNameEditText"
+            <!-- Logout -->
+            <ImageButton
+                android:id="@+id/logoutIcon"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@android:color/transparent"
+                android:padding="4dp"
+                android:src="@drawable/ic_logout_24"
+                app:tint="@android:color/white"
+                android:contentDescription="Logout"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- SCROLLABLE CONTENT -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/checkoutScroll"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:fillViewport="true"
+            app:layout_constraintTop_toBottomOf="@id/headerLayout"
+            app:layout_constraintBottom_toTopOf="@id/payButton"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="First Name"
-                android:padding="12dp"
-                android:background="@android:drawable/edit_text"
-                android:layout_marginTop="6dp" />
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <!-- LAST NAME -->
-            <EditText
-                android:id="@+id/lastNameEditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Last Name"
-                android:padding="12dp"
-                android:background="@android:drawable/edit_text"
-                android:layout_marginTop="10dp" />
+                <!-- ORDER SUMMARY CARD -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="3dp">
 
-            <!-- ADDRESS -->
-            <EditText
-                android:id="@+id/addressEditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Mailing Address"
-                android:padding="12dp"
-                android:background="@android:drawable/edit_text"
-                android:layout_marginTop="10dp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
 
-            <!-- POSTAL -->
-            <EditText
-                android:id="@+id/postalCodeEditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Postal Code (A1A1A1)"
-                android:padding="12dp"
-                android:inputType="text"
-                android:background="@android:drawable/edit_text"
-                android:layout_marginTop="10dp" />
+                        <TextView
+                            android:id="@+id/summaryTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Order summary"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="#222222" />
 
-            <!-- EMAIL -->
-            <EditText
-                android:id="@+id/emailCheckoutEditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Email"
-                android:padding="12dp"
-                android:inputType="textEmailAddress"
-                android:background="@android:drawable/edit_text"
-                android:layout_marginTop="10dp" />
+                        <TextView
+                            android:id="@+id/summarySubtotal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="Subtotal: $0.00"
+                            android:textSize="14sp"
+                            android:textColor="#444444" />
 
-            <!-- PHONE -->
-            <EditText
-                android:id="@+id/phoneEditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Phone Number"
-                android:padding="12dp"
-                android:inputType="phone"
-                android:background="@android:drawable/edit_text"
-                android:layout_marginTop="10dp" />
+                        <TextView
+                            android:id="@+id/summaryTax"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Tax: $0.00"
+                            android:textSize="14sp"
+                            android:textColor="#444444" />
 
-            <!-- PAYMENT SECTION -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Payment Information"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:textColor="#333"
-                android:paddingTop="18dp"
-                android:paddingBottom="10dp" />
+                        <TextView
+                            android:id="@+id/summaryTotal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="Total: $0.00"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="#FF3264" />
 
-            <!-- PAYMENT METHOD -->
-            <Spinner
-                android:id="@+id/paymentMethodSpinner"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
 
-            <!-- CARD NUMBER -->
-            <EditText
-                android:id="@+id/cardNumberEditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Card Number (16 digits)"
-                android:inputType="numberPassword"
-                android:padding="12dp"
-                android:background="@android:drawable/edit_text"
-                android:layout_marginTop="10dp" />
+                <!-- SHIPPING INFORMATION CARD -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="3dp">
 
-            <!-- EXPIRY -->
-            <EditText
-                android:id="@+id/cardExpiryEditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Expiry (MM/YY)"
-                android:padding="12dp"
-                android:background="@android:drawable/edit_text"
-                android:layout_marginTop="10dp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
 
-            <!-- CVV -->
-            <EditText
-                android:id="@+id/cvvEditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="CVV"
-                android:inputType="numberPassword"
-                android:padding="12dp"
-                android:background="@android:drawable/edit_text"
-                android:layout_marginTop="10dp" />
-        </LinearLayout>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Shipping information"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="#222222" />
 
-        <!-- BUTTON -->
+                        <!-- First name -->
+                        <EditText
+                            android:id="@+id/firstNameEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:hint="First name"
+                            android:padding="10dp"
+                            android:background="@android:drawable/edit_text" />
+
+                        <!-- Last name -->
+                        <EditText
+                            android:id="@+id/lastNameEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:hint="Last name"
+                            android:padding="10dp"
+                            android:background="@android:drawable/edit_text" />
+
+                        <!-- Street address -->
+                        <EditText
+                            android:id="@+id/addressEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:hint="Street address"
+                            android:padding="10dp"
+                            android:background="@android:drawable/edit_text" />
+
+                        <!-- Apt / Suite (optional) -->
+                        <EditText
+                            android:id="@+id/aptEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:hint="Apartment / Suite (optional)"
+                            android:padding="10dp"
+                            android:background="@android:drawable/edit_text" />
+
+                        <!-- City -->
+                        <EditText
+                            android:id="@+id/cityEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:hint="City"
+                            android:padding="10dp"
+                            android:background="@android:drawable/edit_text" />
+
+                        <!-- Province / State -->
+                        <EditText
+                            android:id="@+id/provinceEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:hint="Province / State"
+                            android:padding="10dp"
+                            android:background="@android:drawable/edit_text" />
+
+                        <!-- Postal code -->
+                        <EditText
+                            android:id="@+id/postalCodeEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:hint="Postal code (A1A1A1)"
+                            android:inputType="text"
+                            android:padding="10dp"
+                            android:background="@android:drawable/edit_text" />
+
+                        <!-- Email -->
+                        <EditText
+                            android:id="@+id/emailCheckoutEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:hint="Email"
+                            android:inputType="textEmailAddress"
+                            android:padding="10dp"
+                            android:background="@android:drawable/edit_text" />
+
+                        <!-- Phone number -->
+                        <EditText
+                            android:id="@+id/phoneEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:hint="Phone number"
+                            android:inputType="phone"
+                            android:padding="10dp"
+                            android:background="@android:drawable/edit_text" />
+
+                        <!-- Delivery instructions (optional) -->
+                        <EditText
+                            android:id="@+id/instructionsEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:hint="Delivery instructions (optional)"
+                            android:padding="10dp"
+                            android:background="@android:drawable/edit_text"
+                            android:inputType="textMultiLine"
+                            android:minLines="2" />
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- PAYMENT INFO CARD -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="3dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Payment"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="#222222" />
+
+                        <TextView
+                            android:id="@+id/paymentInfoText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Secure credit / debit card payment powered by Stripe."
+                            android:textSize="13sp"
+                            android:textColor="#666666" />
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- PAY BUTTON PINNED AT BOTTOM -->
         <Button
-            android:id="@+id/submitOrderButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Submit Order"
-            android:padding="14dp"
-            android:backgroundTint="#6A4CFA"
-            android:textColor="#FFF"
-            android:textStyle="bold" />
+            android:id="@+id/payButton"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_margin="16dp"
+            android:text="Pay with card"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#FF3264"
+            android:enabled="false"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
-    </LinearLayout>
-</ScrollView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- DRAWER NAVIGATION (same colors as Cart) -->
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/navigationViewCheckout"
+        android:layout_width="260dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="#FFF6FC"
+        app:headerLayout="@layout/layout_drawer_header"
+        app:menu="@menu/menu_drawer_main"
+        app:itemTextColor="#3B3344"
+        app:itemIconTint="#FF3264"
+        app:itemBackground="@drawable/bg_nav_item" />
+
+</androidx.drawerlayout.widget.DrawerLayout>

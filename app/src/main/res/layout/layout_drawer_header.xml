@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="160dp"
+    android:padding="16dp"
+    android:background="#FF3264">
+
+    <ImageView
+        android:id="@+id/drawerLogo"
+        android:layout_width="82dp"
+        android:layout_height="82dp"
+        android:src="@drawable/ajio_logo"
+        android:contentDescription="@string/app_name" />
+
+    <TextView
+        android:id="@+id/drawerSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Fashion at your fingertips"
+        android:textColor="#FFE3F0"
+        android:textSize="19sp" />
+
+
+</LinearLayout>

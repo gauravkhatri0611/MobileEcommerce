@@ -35,6 +35,8 @@ android {
 dependencies {
 
     implementation(libs.appcompat)
+    implementation(libs.stripe)
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation(libs.material)
     implementation(libs.activity)
     implementation(libs.constraintlayout)

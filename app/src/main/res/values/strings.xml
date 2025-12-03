@@ -11,4 +11,6 @@
     <string name="confirm_password">Confirm Password</string>
     <string name="signup_button">Sign Up</string>
     <string name="login_redirect">Already a user? Login</string>
+    <string name="back">Back</string>
+
 </resources>

@@ -25,9 +25,9 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
         void onAddToCart(Product product);
     }
 
-    private Context context;
-    private List<Product> productList;
-    private OnProductAddListener addListener;
+    private final Context context;
+    private final List<Product> productList;
+    private final OnProductAddListener addListener;
 
     public ProductAdapter(Context context, List<Product> productList,
                           OnProductAddListener addListener) {
@@ -51,14 +51,21 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
         holder.name.setText(p.getName());
         holder.price.setText("$" + p.getPrice());
 
+        String tag = p.getShortDescription();
+        if (tag == null || tag.trim().isEmpty()) {
+            tag = "Hot pick from AJIO";
+        }
+        holder.tagline.setText(tag);
+
         Glide.with(context)
                 .load(p.getImageUrl())
-                .placeholder(R.drawable.ic_launcher_background)
+                .placeholder(R.drawable.banner_placeholder)
+                .centerCrop()
                 .into(holder.image);
 
         holder.itemView.setOnClickListener(v -> {
             Intent intent = new Intent(context, ProductDetailActivity.class);
-            intent.putExtra("product", p);   // Product is Parcelable
+            intent.putExtra("product", p);   // Product implements Parcelable
             context.startActivity(intent);
         });
 
@@ -76,7 +83,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
 
     static class ProductViewHolder extends RecyclerView.ViewHolder {
         ImageView image;
-        TextView name, price;
+        TextView name, price, tagline;
         Button btnAddToCart;
 
         ProductViewHolder(@NonNull View itemView) {
@@ -84,6 +91,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
             image = itemView.findViewById(R.id.productImage);
             name = itemView.findViewById(R.id.productName);
             price = itemView.findViewById(R.id.productPrice);
+            tagline = itemView.findViewById(R.id.productTagline);
             btnAddToCart = itemView.findViewById(R.id.btnAddToCart);
         }
     }

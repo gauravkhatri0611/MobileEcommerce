@@ -16,12 +16,18 @@ public class Product implements Parcelable {
     private double price;
     private List<String> imageUrls;
 
+    private String extraDetails;
+
     public Product() {
         // Firebase needs a no-arg constructor to deserialize
     }
 
-    public Product(String id, String name, String shortDescription,
-                   String description, String imageUrl, double price,
+    public Product(String id,
+                   String name,
+                   String shortDescription,
+                   String description,
+                   String imageUrl,
+                   double price,
                    List<String> imageUrls) {
         this.id = id;
         this.name = name;
@@ -30,6 +36,25 @@ public class Product implements Parcelable {
         this.imageUrl = imageUrl;
         this.price = price;
         this.imageUrls = imageUrls;
+        this.extraDetails = null;
+    }
+
+    public Product(String id,
+                   String name,
+                   String shortDescription,
+                   String description,
+                   String imageUrl,
+                   double price,
+                   List<String> imageUrls,
+                   String extraDetails) {
+        this.id = id;
+        this.name = name;
+        this.shortDescription = shortDescription;
+        this.description = description;
+        this.imageUrl = imageUrl;
+        this.price = price;
+        this.imageUrls = imageUrls;
+        this.extraDetails = extraDetails;
     }
 
     protected Product(Parcel in) {
@@ -41,6 +66,7 @@ public class Product implements Parcelable {
         price = in.readDouble();
         imageUrls = new ArrayList<>();
         in.readStringList(imageUrls);
+        extraDetails = in.readString();
     }
 
     public static final Creator<Product> CREATOR = new Creator<Product>() {
@@ -63,6 +89,8 @@ public class Product implements Parcelable {
     public double getPrice() { return price; }
     public List<String> getImageUrls() { return imageUrls; }
 
+    public String getExtraDetails() { return extraDetails; }
+
     public void setId(String id) { this.id = id; }
     public void setName(String name) { this.name = name; }
     public void setShortDescription(String shortDescription) { this.shortDescription = shortDescription; }
@@ -70,6 +98,8 @@ public class Product implements Parcelable {
     public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
     public void setPrice(double price) { this.price = price; }
     public void setImageUrls(List<String> imageUrls) { this.imageUrls = imageUrls; }
+
+    public void setExtraDetails(String extraDetails) { this.extraDetails = extraDetails; }
 
     @Override
     public int describeContents() { return 0; }
@@ -83,5 +113,6 @@ public class Product implements Parcelable {
         dest.writeString(imageUrl);
         dest.writeDouble(price);
         dest.writeStringList(imageUrls != null ? imageUrls : new ArrayList<>());
+        dest.writeString(extraDetails);
     }
 }

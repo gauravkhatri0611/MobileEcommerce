@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_products"
+        android:title="Products"
+        android:icon="@drawable/online_shopping"
+        android:checkable="true" />
+
+    <item
+        android:id="@+id/nav_cart"
+        android:title="My Cart"
+        android:icon="@drawable/cart_icon"
+        android:checkable="true" />
+
+    <item
+        android:id="@+id/nav_checkout"
+        android:title="Checkout"
+        android:icon="@drawable/checkout"
+        android:checkable="true" />
+
+    <item
+        android:id="@+id/nav_logout"
+        android:title="Logout"
+        android:icon="@drawable/ic_logout_24" />
+
+</menu>
+
