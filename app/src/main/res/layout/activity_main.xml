@@ -58,7 +58,7 @@
         android:fontFamily="sans-serif"
         android:gravity="center"
         android:lineSpacingExtra="2dp"
-        android:text="Fashion for Every Mood, Moment and Move."
+        android:text="Fashion for Every Mood, Moment and Move"
         android:textColor="@android:color/white"
         android:textSize="46sp"
         android:textStyle="bold"

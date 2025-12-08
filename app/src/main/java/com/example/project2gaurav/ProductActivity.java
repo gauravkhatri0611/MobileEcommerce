@@ -53,7 +53,6 @@ public class ProductActivity extends AppCompatActivity {
     private TextView cartBadgeText;
     private int cartCount = 0;
 
-    // Search + empty state
     private EditText searchEditText;
     private TextView noResultsText;
     private ImageView noResultsImage;

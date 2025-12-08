@@ -7,13 +7,11 @@
     android:layout_height="match_parent"
     android:fitsSystemWindows="true">
 
-    <!-- MAIN CONTENT -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="#FFF6FF">
 
-        <!-- HEADER (same style as Cart/Product) -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/headerLayout"
             android:layout_width="0dp"
@@ -26,7 +24,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 
-            <!-- Menu icon (opens drawer) -->
             <ImageButton
                 android:id="@+id/menuIcon"
                 android:layout_width="48dp"
@@ -40,7 +37,6 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent" />
 
-            <!-- Title -->
             <TextView
                 android:id="@+id/headerTitle"
                 android:layout_width="wrap_content"
@@ -54,7 +50,6 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent" />
 
-            <!-- Logout -->
             <ImageButton
                 android:id="@+id/logoutIcon"
                 android:layout_width="48dp"
@@ -70,7 +65,6 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <!-- SCROLLABLE CONTENT -->
         <androidx.core.widget.NestedScrollView
             android:id="@+id/checkoutScroll"
             android:layout_width="0dp"
@@ -87,7 +81,6 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <!-- ORDER SUMMARY CARD -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -141,7 +134,6 @@
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- SHIPPING INFORMATION CARD -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -163,7 +155,6 @@
                             android:textStyle="bold"
                             android:textColor="#222222" />
 
-                        <!-- First name -->
                         <EditText
                             android:id="@+id/firstNameEditText"
                             android:layout_width="match_parent"
@@ -173,7 +164,6 @@
                             android:padding="10dp"
                             android:background="@android:drawable/edit_text" />
 
-                        <!-- Last name -->
                         <EditText
                             android:id="@+id/lastNameEditText"
                             android:layout_width="match_parent"
@@ -183,7 +173,6 @@
                             android:padding="10dp"
                             android:background="@android:drawable/edit_text" />
 
-                        <!-- Street address -->
                         <EditText
                             android:id="@+id/addressEditText"
                             android:layout_width="match_parent"
@@ -193,7 +182,6 @@
                             android:padding="10dp"
                             android:background="@android:drawable/edit_text" />
 
-                        <!-- Apt / Suite (optional) -->
                         <EditText
                             android:id="@+id/aptEditText"
                             android:layout_width="match_parent"
@@ -203,7 +191,6 @@
                             android:padding="10dp"
                             android:background="@android:drawable/edit_text" />
 
-                        <!-- City -->
                         <EditText
                             android:id="@+id/cityEditText"
                             android:layout_width="match_parent"
@@ -213,7 +200,6 @@
                             android:padding="10dp"
                             android:background="@android:drawable/edit_text" />
 
-                        <!-- Province / State -->
                         <EditText
                             android:id="@+id/provinceEditText"
                             android:layout_width="match_parent"
@@ -223,7 +209,6 @@
                             android:padding="10dp"
                             android:background="@android:drawable/edit_text" />
 
-                        <!-- Postal code -->
                         <EditText
                             android:id="@+id/postalCodeEditText"
                             android:layout_width="match_parent"
@@ -234,7 +219,6 @@
                             android:padding="10dp"
                             android:background="@android:drawable/edit_text" />
 
-                        <!-- Email -->
                         <EditText
                             android:id="@+id/emailCheckoutEditText"
                             android:layout_width="match_parent"
@@ -245,7 +229,6 @@
                             android:padding="10dp"
                             android:background="@android:drawable/edit_text" />
 
-                        <!-- Phone number -->
                         <EditText
                             android:id="@+id/phoneEditText"
                             android:layout_width="match_parent"
@@ -256,7 +239,6 @@
                             android:padding="10dp"
                             android:background="@android:drawable/edit_text" />
 
-                        <!-- Delivery instructions (optional) -->
                         <EditText
                             android:id="@+id/instructionsEditText"
                             android:layout_width="match_parent"
@@ -271,7 +253,6 @@
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- PAYMENT INFO CARD -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -307,7 +288,6 @@
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
 
-        <!-- PAY BUTTON PINNED AT BOTTOM -->
         <Button
             android:id="@+id/payButton"
             android:layout_width="0dp"
@@ -325,7 +305,6 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- DRAWER NAVIGATION (same colors as Cart) -->
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/navigationViewCheckout"
         android:layout_width="260dp"

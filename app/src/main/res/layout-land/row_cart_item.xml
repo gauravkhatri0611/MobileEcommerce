@@ -14,7 +14,6 @@
         android:orientation="horizontal"
         android:padding="12dp">
 
-        <!-- Product image -->
         <ImageView
             android:id="@+id/cartItemImage"
             android:layout_width="80dp"
@@ -22,7 +21,6 @@
             android:scaleType="centerCrop"
             android:background="@drawable/bg_image_round" />
 
-        <!-- Text + qty -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -48,7 +46,6 @@
                 android:textColor="#FF3264"
                 android:layout_marginTop="2dp" />
 
-            <!-- Quantity controls -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -88,7 +85,6 @@
 
         </LinearLayout>
 
-        <!-- Delete icon -->
         <ImageButton
             android:id="@+id/btnDeleteItem"
             android:layout_width="36dp"

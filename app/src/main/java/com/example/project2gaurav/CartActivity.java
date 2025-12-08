@@ -51,7 +51,6 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
     private boolean promoApplied = false;
     private boolean donateRoundUp = false;
 
-    // 🔹 These will hold the final values shown in the Cart (after promo + donate)
     private double currentSubtotal = 0.0;
     private double currentTax = 0.0;
     private double currentTotal = 0.0;
@@ -83,7 +82,6 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
             if (id == R.id.nav_products) {
                 startActivity(new Intent(CartActivity.this, ProductActivity.class));
             } else if (id == R.id.nav_cart) {
-                // already here
             } else if (id == R.id.nav_checkout) {
                 startActivity(new Intent(CartActivity.this, CheckoutActivity.class));
             } else if (id == R.id.nav_logout) {
@@ -145,7 +143,6 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
             updateTotals();
         });
 
-        // 🔹 Pass the final computed values to Checkout
         checkoutButton.setOnClickListener(v -> {
             Intent intent = new Intent(CartActivity.this, CheckoutActivity.class);
             intent.putExtra("subtotal", currentSubtotal);
@@ -164,7 +161,7 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
         double subtotal = CartManager.getInstance().getSubtotal();
 
         if (promoApplied) {
-            subtotal = subtotal * 0.9; // 10% off
+            subtotal = subtotal * 0.9;
         }
 
         double tax = subtotal * TAX_RATE;
@@ -174,7 +171,6 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
             total = Math.ceil(total);
         }
 
-        // 🔹 Save current values so we can send them to Checkout
         currentSubtotal = subtotal;
         currentTax = tax;
         currentTotal = total;

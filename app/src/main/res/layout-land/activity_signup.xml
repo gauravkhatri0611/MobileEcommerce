@@ -8,7 +8,6 @@
     android:background="@android:color/white"
     tools:context=".SignupActivity">
 
-    <!-- TOP BAR (pink) -->
     <LinearLayout
         android:id="@+id/signupTopBar"
         android:layout_width="0dp"
@@ -43,7 +42,6 @@
 
     </LinearLayout>
 
-    <!-- MAIN HORIZONTAL SPLIT -->
     <LinearLayout
         android:id="@+id/mainSplit"
         android:orientation="horizontal"
@@ -55,7 +53,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- LEFT PANEL: FULL FORM -->
         <LinearLayout
             android:id="@+id/signupFormPanel"
             android:layout_width="0dp"
@@ -73,7 +70,6 @@
                 android:textColor="@android:color/black"
                 android:layout_marginBottom="20dp"/>
 
-            <!-- ROW 1 → Name + Email -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -106,7 +102,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="12dp"/>
 
-            <!-- ROW 2 → Password + Confirm -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -173,7 +168,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="20dp"/>
 
-            <!-- SIGN UP BUTTON -->
             <Button
                 android:id="@+id/signup_button"
                 android:layout_width="match_parent"
@@ -211,7 +205,6 @@
 
         </LinearLayout>
 
-        <!-- RIGHT PANEL: Illustration -->
         <ImageView
             android:id="@+id/loginIllustration"
             android:layout_width="0dp"

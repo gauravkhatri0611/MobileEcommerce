@@ -24,7 +24,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 
-            <!-- Menu -->
             <ImageButton
                 android:id="@+id/menuIcon"
                 android:layout_width="48dp"

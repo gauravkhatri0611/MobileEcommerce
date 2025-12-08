@@ -9,7 +9,7 @@ import java.util.List;
 public class CartManager {
     private static CartManager instance;
     private List<CartItem> cartItems = new ArrayList<>();
-    private static final double TAX_RATE = 0.13; // 13% HST example
+    private static final double TAX_RATE = 0.13;
 
     private CartManager() {}
 

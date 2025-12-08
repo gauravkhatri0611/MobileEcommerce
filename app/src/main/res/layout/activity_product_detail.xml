@@ -8,7 +8,6 @@
     android:fitsSystemWindows="true"
     tools:context=".ProductDetailActivity">
 
-    <!-- HEADER (same pink style as Product screen) -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/headerLayout"
         android:layout_width="0dp"
@@ -21,7 +20,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Back -->
         <ImageButton
             android:id="@+id/backIcon"
             android:layout_width="48dp"
@@ -35,7 +33,6 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 
-        <!-- Title -->
         <TextView
             android:id="@+id/headerTitle"
             android:layout_width="wrap_content"
@@ -49,7 +46,6 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 
-        <!-- Logout -->
         <ImageButton
             android:id="@+id/logoutIcon"
             android:layout_width="48dp"
@@ -63,7 +59,6 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 
-        <!-- Cart + badge -->
         <FrameLayout
             android:id="@+id/cartContainer"
             android:layout_width="40dp"
@@ -73,7 +68,6 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent">
 
-            <!-- Cart icon -->
             <ImageView
                 android:id="@+id/cartIcon"
                 android:layout_width="24dp"
@@ -83,7 +77,6 @@
                 app:tint="@android:color/white"
                 android:contentDescription="Cart" />
 
-            <!-- Badge -->
             <TextView
                 android:id="@+id/cartBadgeText"
                 android:layout_width="wrap_content"
@@ -104,7 +97,6 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- CONTENT SCROLL (product info only) -->
     <androidx.core.widget.NestedScrollView
         android:id="@+id/detailScroll"
         android:layout_width="0dp"
@@ -121,7 +113,6 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- BIG IMAGE SLIDER -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="400dp"
@@ -134,7 +125,6 @@
                     android:layout_height="match_parent" />
             </androidx.cardview.widget.CardView>
 
-            <!-- DOT INDICATOR (small pink dots) -->
             <com.google.android.material.tabs.TabLayout
                 android:id="@+id/imageTabLayout"
                 android:layout_width="wrap_content"
@@ -146,7 +136,6 @@
                 app:tabSelectedTextColor="@android:color/transparent"
                 app:tabTextColor="@android:color/transparent" />
 
-            <!-- NAME + SHORT DESC + PRICE -->
             <TextView
                 android:id="@+id/detailNameTextView"
                 android:layout_width="match_parent"
@@ -175,7 +164,6 @@
                 android:textStyle="bold"
                 android:textColor="#FF3264" />
 
-            <!-- DESCRIPTION SECTION -->
             <TextView
                 android:id="@+id/detailSectionTitle"
                 android:layout_width="match_parent"
@@ -206,7 +194,6 @@
                 android:textStyle="bold"
                 android:textColor="#FF3264" />
 
-            <!-- EXTRA DETAILS SECTION -->
             <TextView
                 android:id="@+id/detailExtraTitle"
                 android:layout_width="match_parent"
@@ -230,7 +217,6 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- FIXED BOTTOM BAR: quantity + Add to cart + Go to cart -->
     <LinearLayout
         android:id="@+id/bottomBar"
         android:layout_width="0dp"
@@ -245,7 +231,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Quantity -->
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
@@ -282,12 +267,10 @@
                 android:contentDescription="Increase quantity" />
         </LinearLayout>
 
-        <!-- Spacer -->
         <View
             android:layout_width="8dp"
             android:layout_height="0dp" />
 
-        <!-- Add to cart -->
         <Button
             android:id="@+id/addToCartDetailButton"
             android:layout_width="0dp"
@@ -299,12 +282,10 @@
             android:textColor="@android:color/white"
             android:backgroundTint="#FF3264" />
 
-        <!-- Spacer -->
         <View
             android:layout_width="8dp"
             android:layout_height="0dp" />
 
-        <!-- Go to cart -->
         <Button
             android:id="@+id/goToCartButton"
             android:layout_width="0dp"

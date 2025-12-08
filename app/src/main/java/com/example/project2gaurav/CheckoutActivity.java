@@ -73,7 +73,6 @@ public class CheckoutActivity extends AppCompatActivity {
 
     private DatabaseReference ordersRef;
 
-    // 🔹 Values coming from Cart (final subtotal/tax/total after promo & donate)
     private double checkoutSubtotal = 0.0;
     private double checkoutTax = 0.0;
     private double checkoutTotal = 0.0;
@@ -90,12 +89,12 @@ public class CheckoutActivity extends AppCompatActivity {
 
         initViews();
         setupHeaderAndDrawer();
-        loadSummaryFromIntent();   // 🔹 get values from Cart
+        loadSummaryFromIntent();
         bindSummary();
 
         payButton.setOnClickListener(v -> {
             if (!validateInputs()) return;
-            startPaymentFlow();   // calls backend with email + amount
+            startPaymentFlow();
         });
     }
 
@@ -148,7 +147,6 @@ public class CheckoutActivity extends AppCompatActivity {
             } else if (id == R.id.nav_cart) {
                 startActivity(new Intent(CheckoutActivity.this, CartActivity.class));
             } else if (id == R.id.nav_checkout) {
-                // already here
             } else if (id == R.id.nav_logout) {
                 FirebaseAuth.getInstance().signOut();
                 Intent i = new Intent(CheckoutActivity.this, LoginActivity.class);
@@ -160,7 +158,6 @@ public class CheckoutActivity extends AppCompatActivity {
         });
     }
 
-    // 🔹 Pull the amounts that CartActivity sent us
     private void loadSummaryFromIntent() {
         Intent intent = getIntent();
         if (intent != null && intent.hasExtra("total")) {
@@ -171,7 +168,6 @@ public class CheckoutActivity extends AppCompatActivity {
             checkoutTotal = intent.getDoubleExtra("total",
                     CartManager.getInstance().getTotal());
         } else {
-            // Fallback if user somehow comes directly here
             checkoutSubtotal = CartManager.getInstance().getSubtotal();
             checkoutTax = CartManager.getInstance().getTax();
             checkoutTotal = CartManager.getInstance().getTotal();
@@ -187,7 +183,7 @@ public class CheckoutActivity extends AppCompatActivity {
     }
 
     private void startPaymentFlow() {
-        double total = checkoutTotal;   // 🔹 use adjusted total (after promo/donate)
+        double total = checkoutTotal;
         if (total <= 0) {
             Toast.makeText(this, "Cart is empty", Toast.LENGTH_SHORT).show();
             return;

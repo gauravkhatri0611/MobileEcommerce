@@ -14,7 +14,6 @@
         android:layout_height="wrap_content"
         android:padding="24dp">
 
-        <!-- Pink bar with back + logo (same as login) -->
         <View
             android:id="@+id/signupLogoBg"
             android:layout_width="389dp"
@@ -47,7 +46,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
-        <!-- Title -->
         <TextView
             android:id="@+id/signupTitle"
             android:layout_width="0dp"
@@ -61,7 +59,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
-        <!-- Full name -->
         <EditText
             android:id="@+id/signup_name"
             android:layout_width="0dp"
@@ -80,7 +77,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
-        <!-- Email -->
         <EditText
             android:id="@+id/signup_email"
             android:layout_width="0dp"
@@ -99,7 +95,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
-        <!-- Password + toggle -->
         <RelativeLayout
             android:id="@+id/signupPasswordContainer"
             android:layout_width="0dp"
@@ -134,7 +129,6 @@
                 android:src="@drawable/ic_visibility_off" />
         </RelativeLayout>
 
-        <!-- Confirm password + toggle -->
         <RelativeLayout
             android:id="@+id/confirmPasswordContainer"
             android:layout_width="0dp"
@@ -169,7 +163,6 @@
                 android:src="@drawable/ic_visibility_off" />
         </RelativeLayout>
 
-        <!-- Sign Up button -->
         <Button
             android:id="@+id/signup_button"
             android:layout_width="0dp"
@@ -187,7 +180,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
-        <!-- Already account? Login -->
         <LinearLayout
             android:id="@+id/loginRedirectContainer"
             android:layout_width="wrap_content"

@@ -7,13 +7,11 @@
     android:layout_height="match_parent"
     android:background="#FFF6FF">
 
-    <!-- MAIN CONTENT -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/mainContent"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <!-- HEADER (same style as product / cart / checkout) -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/headerLayout"
             android:layout_width="0dp"
@@ -65,7 +63,6 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <!-- MAIN CONTENT SCROLL AREA -->
         <androidx.core.widget.NestedScrollView
             android:id="@+id/thankYouScroll"
             android:layout_width="0dp"
@@ -82,7 +79,6 @@
                 android:orientation="vertical"
                 android:padding="20dp">
 
-                <!-- Success image -->
                 <ImageView
                     android:id="@+id/successIcon"
                     android:layout_width="wrap_content"
@@ -91,7 +87,6 @@
                     android:contentDescription="Order success"
                     android:src="@drawable/thankyou" />
 
-                <!-- Thank you title -->
                 <TextView
                     android:id="@+id/thankYouTitle"
                     android:layout_width="match_parent"
@@ -103,7 +98,6 @@
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
-                <!-- Message -->
                 <TextView
                     android:id="@+id/thankYouMessage"
                     android:layout_width="match_parent"
@@ -114,14 +108,12 @@
                     android:textColor="#555555"
                     android:textSize="14sp" />
 
-                <!-- Divider -->
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginTop="20dp"
                     android:background="#E0E0E0" />
 
-                <!-- Ordered items label -->
                 <TextView
                     android:id="@+id/itemsTitle"
                     android:layout_width="match_parent"
@@ -132,7 +124,6 @@
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
-                <!-- Recycler with the ordered products -->
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/itemsRecyclerView"
                     android:layout_width="match_parent"
@@ -144,7 +135,6 @@
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
 
-        <!-- Bottom button -->
         <Button
             android:id="@+id/shopAgainButton"
             android:layout_width="0dp"
@@ -161,7 +151,6 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- DRAWER MENU (reuse same menu & header as ProductActivity) -->
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/navigationView"
         android:layout_width="260dp"

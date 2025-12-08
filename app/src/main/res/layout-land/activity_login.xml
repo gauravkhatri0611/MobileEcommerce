@@ -8,7 +8,6 @@
     android:background="@android:color/white"
     tools:context=".LoginActivity">
 
-    <!-- Pink background behind back button + logo -->
     <View
         android:id="@+id/logoBg"
         android:layout_width="0dp"
@@ -18,7 +17,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Back icon -->
     <ImageButton
         android:id="@+id/btnBack"
         android:layout_width="26dp"
@@ -32,7 +30,6 @@
         app:layout_constraintTop_toTopOf="@id/logoBg"
         app:layout_constraintBottom_toBottomOf="@id/logoBg" />
 
-    <!-- Logo centered on pink background -->
     <ImageView
         android:id="@+id/appLogo"
         android:layout_width="183dp"
@@ -44,7 +41,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- CONTENT ROW: LEFT = FORM, RIGHT = ILLUSTRATION -->
     <LinearLayout
         android:id="@+id/loginContentRow"
         android:layout_width="0dp"
@@ -56,7 +52,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- LEFT: FORM (NO SCROLL) -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/formContainer"
             android:layout_width="0dp"
@@ -75,7 +70,6 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
 
-            <!-- Email field -->
             <EditText
                 android:id="@+id/login_username"
                 android:layout_width="0dp"
@@ -84,7 +78,7 @@
                 android:background="@drawable/login_input_background"
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
-                android:hint="Username or Email"
+                android:hint="Email"
                 android:inputType="textEmailAddress"
                 android:drawableStart="@drawable/ic_email"
                 android:drawablePadding="16dp"
@@ -94,7 +88,6 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
 
-            <!-- Password field + toggle -->
             <RelativeLayout
                 android:id="@+id/passwordContainer"
                 android:layout_width="0dp"
@@ -129,7 +122,6 @@
                     android:src="@drawable/ic_visibility_off" />
             </RelativeLayout>
 
-            <!-- Forgot password -->
             <TextView
                 android:id="@+id/forgotPasswordText"
                 android:layout_width="wrap_content"
@@ -141,7 +133,6 @@
                 app:layout_constraintTop_toBottomOf="@id/passwordContainer"
                 app:layout_constraintEnd_toEndOf="parent" />
 
-            <!-- Login button -->
             <Button
                 android:id="@+id/login_button"
                 android:layout_width="0dp"
@@ -159,7 +150,6 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
 
-            <!-- Create account text -->
             <LinearLayout
                 android:id="@+id/signupContainer"
                 android:layout_width="wrap_content"
@@ -188,7 +178,6 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- push content a bit from bottom, but keep on screen -->
             <View
                 android:layout_width="0dp"
                 android:layout_height="0dp"
@@ -197,7 +186,6 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <!-- RIGHT: ILLUSTRATION -->
         <ImageView
             android:id="@+id/loginIllustration"
             android:layout_width="0dp"
